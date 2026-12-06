@@ -6,6 +6,7 @@ import OrderInfo from "./components/orders/OrderInfo";
 import CartSummary from "./components/orders/CartSummary";
 import Footer from "./components/layout/Footer";
 import CakeBuilder from "./practice/CakeBuilder";
+import CartBadge from "./practice/CartBadge";
 
 function App() {
   return (
@@ -15,6 +16,8 @@ function App() {
       <ProductSection />
 
       <CakeBuilder />
+
+      <CartBadge />
 
       <ReviewSection />
 

@@ -525,3 +525,26 @@ body {
   background-color: #8b1e24;
   color: white;
 }
+.cart-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: white;
+  padding: 15px;
+  margin: 20px;
+  border: 1px solid #eadbd3;
+  border-radius: 10px;
+  width: fit-content;
+}
+
+.cart-count {
+  background-color: #8b1e24;
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
