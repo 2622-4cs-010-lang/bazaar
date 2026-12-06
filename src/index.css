@@ -484,3 +484,44 @@ body {
     font-size: 14px;
   }
 }
+
+/* Cake Builder */
+
+.cake-builder {
+  background-color: white;
+  border: 1px solid #eadbd3;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 15px;
+  color: #3b211d;
+}
+
+.cake-builder h2 {
+  color: maroon;
+}
+
+.cake-builder h3 {
+  color: maroon;
+  margin-top: 18px;
+}
+
+.cake-builder button {
+  background-color: #fff8f3;
+  color: #8b1e24;
+  border: 1px solid #8b1e24;
+  border-radius: 8px;
+  padding: 9px 14px;
+  margin: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cake-builder button.chip.on {
+  background-color: #8b1e24;
+  color: white;
+}
+
+.cake-builder button:hover {
+  background-color: #8b1e24;
+  color: white;
+}
