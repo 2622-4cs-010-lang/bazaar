@@ -1,41 +1,43 @@
 
-import { cart } from "../../data/cart.js";
+function CartSummary({ cartIds, products, onToggleCart, onClearCart }) {
 
-function CartSummary() {
-  let subtotal = 0;
+  const cartProducts = products.filter((product) =>
+    cartIds.includes(product.id)
+  );
 
-  for (let i = 0; i < cart.length; i++) {
-    subtotal += cart[i].price * cart[i].qty;
-  }
-
-  const delivery = subtotal >= 3000 ? 0 : 100;
-  const total = subtotal + delivery;
+  // Calculate total
+  const total = cartProducts.reduce(
+    (sum, product) => sum + product.price,
+    0
+  );
 
   return (
     <section className="cart-summary">
       <h2>Your Box</h2>
 
-      {cart.length === 0 ? (
+      {cartProducts.length === 0 ? (
         <p>Your box is empty. Add something yummy!</p>
       ) : (
         <>
           <div className="cart-items">
-            {cart.map((item) => (
+            {cartProducts.map((item) => (
               <div className="cart-row" key={item.id}>
                 <span>{item.name}</span>
-                <span>Qty: {item.qty}</span>
-                <span>Rs {item.price * item.qty}</span>
+
+                <span>Rs {item.price}</span>
+
+                <button onClick={() => onToggleCart(item.id)}>
+                  Remove
+                </button>
               </div>
             ))}
           </div>
 
-          <p>Subtotal: Rs {subtotal}</p>
-
-          <p>
-            Delivery: {delivery === 0 ? "Free" : `Rs ${delivery}`}
-          </p>
-
           <h3>Total: Rs {total}</h3>
+
+          <button onClick={onClearCart}>
+            Clear Cart
+          </button>
         </>
       )}
     </section>

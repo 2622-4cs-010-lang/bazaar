@@ -1,4 +1,6 @@
 
+import { useState } from "react";
+
 import ShopHeader from "./components/layout/ShopHeader";
 import ProductSection from "./components/products/ProductSection";
 import ReviewSection from "./components/reviews/ReviewSection";
@@ -8,12 +10,40 @@ import Footer from "./components/layout/Footer";
 import CakeBuilder from "./practice/CakeBuilder";
 import CartBadge from "./practice/CartBadge";
 
+import { products } from "./data/products.js";
+
 function App() {
+  const [cartIds, setCartIds] = useState([]);
+
+  // Add or remove products
+  function toggleCart(productId) {
+    setCartIds((prevCart) =>
+      prevCart.includes(productId)
+        ? prevCart.filter((id) => id !== productId)
+        : [...prevCart, productId]
+    );
+  }
+
+  // Clear cart
+  function clearCart() {
+    setCartIds([]);
+  }
+
   return (
     <div className="page">
-      <ShopHeader />
+      <ShopHeader cartCount={cartIds.length} />
 
-      <ProductSection />
+      <ProductSection
+        cartIds={cartIds}
+        onToggleCart={toggleCart}
+      />
+
+      <CartSummary
+        cartIds={cartIds}
+        products={products}
+        onToggleCart={toggleCart}
+        onClearCart={clearCart}
+      />
 
       <CakeBuilder />
 
@@ -22,8 +52,6 @@ function App() {
       <ReviewSection />
 
       <OrderInfo />
-
-      <CartSummary />
 
       <Footer />
     </div>

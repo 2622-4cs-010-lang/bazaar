@@ -1,7 +1,16 @@
 
 import { useState } from "react";
 
-function ProductCard({ name, price, inStock, left, description }) {
+function ProductCard({
+  id,
+  name,
+  price,
+  inStock,
+  left,
+  description,
+  isInCart,
+  onToggleCart
+}) {
   // Quantity state
   const [qty, setQty] = useState(1);
 
@@ -30,7 +39,10 @@ function ProductCard({ name, price, inStock, left, description }) {
       {!soldOut && (
         <>
           <div>
-            <button onClick={() => setQty(qty - 1)} disabled={qty === 1}>
+            <button
+              onClick={() => setQty(qty - 1)}
+              disabled={qty === 1}
+            >
               -
             </button>
 
@@ -43,7 +55,11 @@ function ProductCard({ name, price, inStock, left, description }) {
 
           <p>Line total: Rs. {price * qty}</p>
 
-          <button>Add to box</button>
+          <button
+            onClick={() => onToggleCart(id)}
+          >
+            {isInCart ? "Remove from Cart" : "Add to Cart"}
+          </button>
         </>
       )}
 
@@ -69,4 +85,3 @@ function ProductCard({ name, price, inStock, left, description }) {
 }
 
 export default ProductCard;
-
