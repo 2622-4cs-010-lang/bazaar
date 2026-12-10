@@ -7,8 +7,11 @@ import ReviewSection from "./components/reviews/ReviewSection";
 import OrderInfo from "./components/orders/OrderInfo";
 import CartSummary from "./components/orders/CartSummary";
 import Footer from "./components/layout/Footer";
+
 import CakeBuilder from "./practice/CakeBuilder";
 import CartBadge from "./practice/CartBadge";
+import EffectLab from "./practice/EffectLab";
+import TabTitle from "./practice/TabTitle";
 
 import { products } from "./data/products.js";
 
@@ -48,6 +51,10 @@ function App() {
       <CakeBuilder />
 
       <CartBadge />
+
+      <EffectLab />
+
+      <TabTitle />
 
       <ReviewSection />
 
